@@ -1,10 +1,9 @@
 import sys
 from html import escape
 
-output_path, theme = sys.argv[1], sys.argv[2]
+output_path, theme = sys.argv[1], "dark"
 THEMES = {
-    "dark": dict(card="#0f1426", border="#2a2f45", title="#e6edf3", body="#9aa4b2", accent="#ff4fb3", track="#2a2f45"),
-    "light": dict(card="#ffffff", border="#e2dcef", title="#1f2328", body="#57606a", accent="#d6247f", track="#e2dcef"),
+    "dark": dict(card="#0b0b0b", border="#262626", title="#ffffff", body="#a3a3a3", accent="#FF9000", track="#262626"),
 }
 colors = THEMES[theme]
 ROLES = [
@@ -43,6 +42,7 @@ for index, (period, position, company, highlights) in enumerate(ROLES):
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="Experience: HiliosAI, LTV, FPT Telecom">
 <title>Experience timeline</title>
+<rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="#000"/>
 <style>
   .track {{ stroke: {colors['track']}; stroke-width: 3; }}
   .progress {{ stroke: {colors['accent']}; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 2s ease-out forwards; }}

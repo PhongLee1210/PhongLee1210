@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Experience: HiliosAI, LTV, FPT Telecom">
 <title>Experience timeline</title>
+<rect width="1200" height="250" rx="16" fill="#000"/>
 <style>
-  .track { stroke: #2a2f45; stroke-width: 3; }
-  .progress { stroke: #ff4fb3; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 2s ease-out forwards; }
+  .track { stroke: #262626; stroke-width: 3; }
+  .progress { stroke: #FF9000; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; animation: grow 2s ease-out forwards; }
   @keyframes grow { to { stroke-dashoffset: 0; } }
   .card { opacity: 0; animation: rise .7s ease-out forwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  .period { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ff4fb3; letter-spacing: 1px; }
-  .title { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6edf3; }
-  .company { font: 500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9aa4b2; }
-  .body { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9aa4b2; }
+  .period { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #FF9000; letter-spacing: 1px; }
+  .title { font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; }
+  .company { font: 500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #a3a3a3; }
+  .body { font: 400 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #a3a3a3; }
   @media (prefers-reduced-motion: reduce) {
     .card, .progress { animation: none; opacity: 1; stroke-dashoffset: 0; }
   }
@@ -18,24 +19,24 @@
 <line class="progress" pathLength="1" x1="20" y1="26" x2="1180" y2="26"/>
 
 <g class="card" style="animation-delay:0.4s">
-  <circle cx="44" cy="26" r="7" fill="#ff4fb3"/>
-  <rect x="20" y="40" width="370" height="190" rx="12" fill="#0f1426" stroke="#2a2f45"/>
+  <circle cx="44" cy="26" r="7" fill="#FF9000"/>
+  <rect x="20" y="40" width="370" height="190" rx="12" fill="#0b0b0b" stroke="#262626"/>
   <text class="period" x="44" y="74">2023 — Now</text>
   <text class="title" x="44" y="102">Software Engineer</text>
   <text class="company" x="44" y="126">@ HiliosAI</text>
   <text class="body" x="44" y="158">› AI sales agents: +60–90% qualified leads</text><text class="body" x="44" y="182">› GraphQL + REST APIs with contract tests</text><text class="body" x="44" y="206">› Docker CI/CD (GitHub Actions), SSR/SSG perf</text>
 </g>
 <g class="card" style="animation-delay:1.0s">
-  <circle cx="439" cy="26" r="7" fill="#ff4fb3"/>
-  <rect x="415" y="40" width="370" height="190" rx="12" fill="#0f1426" stroke="#2a2f45"/>
+  <circle cx="439" cy="26" r="7" fill="#FF9000"/>
+  <rect x="415" y="40" width="370" height="190" rx="12" fill="#0b0b0b" stroke="#262626"/>
   <text class="period" x="439" y="74">2022 — 2025</text>
   <text class="title" x="439" y="102">Full-stack Web Developer</text>
   <text class="company" x="439" y="126">@ LTV</text>
   <text class="body" x="439" y="158">› Vue.js + Node.js apps on AWS</text><text class="body" x="439" y="182">› Legacy modules split into microservices</text><text class="body" x="439" y="206">› Automated testing and CI/CD pipelines</text>
 </g>
 <g class="card" style="animation-delay:1.6s">
-  <circle cx="834" cy="26" r="7" fill="#ff4fb3"/>
-  <rect x="810" y="40" width="370" height="190" rx="12" fill="#0f1426" stroke="#2a2f45"/>
+  <circle cx="834" cy="26" r="7" fill="#FF9000"/>
+  <rect x="810" y="40" width="370" height="190" rx="12" fill="#0b0b0b" stroke="#262626"/>
   <text class="period" x="834" y="74">2021 — 2022</text>
   <text class="title" x="834" y="102">IT Support Technician</text>
   <text class="company" x="834" y="126">@ FPT Telecom</text>

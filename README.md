@@ -1,17 +1,13 @@
 <a href="https://phonghub.cloud">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img src="assets/banner-dark.svg" width="100%" alt="PhongHub — Le Thanh Phong, Full-Stack Software Engineer" />
-  </picture>
+  <img src="assets/banner.svg" width="100%" alt="PhongHub — Le Thanh Phong, Full-Stack Software Engineer" />
 </a>
 
 <p align="center">
-  <a href="https://phonghub.cloud"><img src="https://img.shields.io/badge/phonghub.cloud-portfolio-ff4fb3?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0b0f1e" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/lê-thanh-phong-7013051b7"><img src="https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0b0f1e" alt="LinkedIn" /></a>
-  <a href="https://rxresu.me/phonglee1210/5-yrs-full-stack-engineer"><img src="https://img.shields.io/badge/Resume-read-22d3ee?style=for-the-badge&logo=readdotcv&logoColor=white&labelColor=0b0f1e" alt="Resume" /></a>
-  <a href="http://www.youtube.com/channel/UC5Sk5Zp-nxKVu7Lke_91J_w?sub_confirmation=1"><img src="https://img.shields.io/badge/YouTube-subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=0b0f1e" alt="YouTube" /></a>
-  <img src="https://komarev.com/ghpvc/?username=PhongLee1210&label=profile%20views&color=ff4fb3&style=for-the-badge" alt="Profile views" />
+  <a href="https://phonghub.cloud"><img src="https://img.shields.io/badge/phonghub.cloud-portfolio-FF9000?style=for-the-badge&logo=vercel&logoColor=white&labelColor=000000" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/lê-thanh-phong-7013051b7"><img src="https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=000000" alt="LinkedIn" /></a>
+  <a href="https://rxresu.me/phonglee1210/5-yrs-full-stack-engineer"><img src="https://img.shields.io/badge/Resume-read-FF9000?style=for-the-badge&logo=readdotcv&logoColor=white&labelColor=000000" alt="Resume" /></a>
+  <a href="http://www.youtube.com/channel/UC5Sk5Zp-nxKVu7Lke_91J_w?sub_confirmation=1"><img src="https://img.shields.io/badge/YouTube-subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=000000" alt="YouTube" /></a>
+  <img src="https://komarev.com/ghpvc/?username=PhongLee1210&label=profile%20views&color=FF9000&style=for-the-badge" alt="Profile views" />
 </p>
 
 ## 👋 Hi, I'm Phong
@@ -26,11 +22,7 @@ Full-stack engineer with **5+ years** building scalable, AI-driven web platforms
 
 ## 💼 Experience
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/experience-light.svg" />
-  <img src="assets/experience-dark.svg" width="100%" alt="Experience: Software Engineer at HiliosAI (2023–now), Full-stack Web Developer at LTV (2022–2025), IT Support at FPT Telecom (2021–2022)" />
-</picture>
+<img src="assets/experience.svg" width="100%" alt="Experience: Software Engineer at HiliosAI (2023–now), Full-stack Web Developer at LTV (2022–2025), IT Support at FPT Telecom (2021–2022)" />
 
 ## 🧰 Tech Stack
 
@@ -87,8 +79,8 @@ Full-stack engineer with **5+ years** building scalable, AI-driven web platforms
 ## 📈 GitHub Stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=PhongLee1210&show_icons=true&hide_border=true&bg_color=0b0f1e&title_color=ff4fb3&icon_color=22d3ee&text_color=e6edf3" alt="GitHub stats" />
-  <img height="170" src="https://streak-stats.demolab.com?user=PhongLee1210&hide_border=true&background=0b0f1e&ring=ff4fb3&fire=ff9a3c&currStreakLabel=22d3ee&sideLabels=e6edf3&dates=8b949e&stroke=2a2f45&currStreakNum=e6edf3&sideNums=e6edf3" alt="GitHub streak" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=PhongLee1210&show_icons=true&hide_border=true&bg_color=000000&title_color=FF9000&icon_color=FF9000&text_color=ffffff" alt="GitHub stats" />
+  <img height="170" src="https://streak-stats.demolab.com?user=PhongLee1210&hide_border=true&background=000000&ring=FF9000&fire=FF9000&currStreakLabel=FF9000&sideLabels=ffffff&dates=a3a3a3&stroke=262626&currStreakNum=ffffff&sideNums=ffffff" alt="GitHub streak" />
 </p>
 
 <picture>

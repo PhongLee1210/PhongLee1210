@@ -1,123 +1,154 @@
-import re, sys
+import json
+import sys
+from html import escape
 
-traced_path, output_path, theme = sys.argv[1], sys.argv[2], sys.argv[3]
-traced = open(traced_path).read()
-logo_paths = re.findall(r'd="([^"]+)"', traced)
+glyphs_path, output_path = sys.argv[1], sys.argv[2]
+frozen_at = sys.argv[3] if len(sys.argv) > 3 else None
+glyphs = json.load(open(glyphs_path))
 
-THEMES = {
-    "dark": dict(bg1="#070b1a", bg2="#140a2a", grid="#ffffff", grid_op="0.04",
-                 text="#e6edf3", muted="#8b949e", stroke="#ff4fb3"),
-    "light": dict(bg1="#fdf8ef", bg2="#f3ecff", grid="#000000", grid_op="0.05",
-                  text="#1f2328", muted="#57606a", stroke="#d6247f"),
-}
-colors = THEMES[theme]
-
+ORANGE = "#FF9000"
 WIDTH, HEIGHT = 1200, 360
-LOGO_SCALE = 0.42
-logo_width = 2000 * LOGO_SCALE
-logo_x = (WIDTH - logo_width) / 2
-logo_y = 40
-TAGLINE = "Full-Stack Software Engineer  ·  AI Agents  ·  Cloud-Native"
-TAGLINE_WIDTH = 640
-TAGLINE_CHARS = len(TAGLINE)
-CYCLE = "12s"
+FONT_SIZE = 150
+SCALE = FONT_SIZE / glyphs["unitsPerEm"]
+BASELINE_Y = 200
+BOX_PADDING_X = 30
+WORD_GAP = 22
+CAP_TOP = 0.78 * FONT_SIZE
+BOX_TOP_PADDING = 26
+BOX_BOTTOM_PADDING = 34
+LOGO_ENTRY_SECONDS = 2.8
+PHRASE_CYCLE_SECONDS = 12
+CHAR_WIDTH = 13.2
+PHRASES = [
+    "Full-Stack Software Engineer",
+    "Shipping AI agents that convert",
+    "Next.js / NestJS / FastAPI / AWS",
+]
 
-path_elements = "\n".join(
-    f'<path class="ink" pathLength="1" d="{d}"/>' for d in logo_paths
-)
+phong = glyphs["words"]["Phong"]
+hub = glyphs["words"]["hub"]
+phong_width = phong["advance"] * SCALE
+hub_width = hub["advance"] * SCALE
+box_width = hub_width + 2 * BOX_PADDING_X
+total_width = phong_width + WORD_GAP + box_width
+phong_x = (WIDTH - total_width) / 2
+box_x = phong_x + phong_width + WORD_GAP
+box_y = BASELINE_Y - CAP_TOP - BOX_TOP_PADDING
+box_height = CAP_TOP + BOX_TOP_PADDING + BOX_BOTTOM_PADDING
+hub_x = box_x + BOX_PADDING_X
+
+
+def letters_markup(word, origin_x, css_class, first_delay, stagger, fill):
+    parts = []
+    for index, letter in enumerate(word["letters"]):
+        x = origin_x + letter["x"] * SCALE
+        delay = first_delay + index * stagger
+        parts.append(
+            f'<g class="{css_class}" style="animation-delay:{delay:.2f}s">'
+            f'<path transform="translate({x:.2f},{BASELINE_Y}) scale({SCALE:.5f},{-SCALE:.5f})" d="{letter["d"]}" fill="{fill}"/></g>'
+        )
+    return "\n".join(parts)
+
+
+def phrase_markup(index, phrase):
+    text_width = len(phrase) * CHAR_WIDTH
+    start_x = (WIDTH - text_width) / 2
+    delay = LOGO_ENTRY_SECONDS + index * PHRASE_CYCLE_SECONDS / len(PHRASES)
+    style = f'style="animation-delay:{delay:.2f}s"'
+    return f'''<clipPath id="phraseClip{index}"><rect class="typer" {style} x="{start_x:.1f}" y="262" width="{text_width:.1f}" height="40"/></clipPath>
+<g class="phrase" {style}>
+  <g clip-path="url(#phraseClip{index})"><text class="tagline" x="{start_x:.1f}" y="290" textLength="{text_width:.1f}" lengthAdjust="spacingAndGlyphs">{escape(phrase)}</text></g>
+  <g class="caret" {style}><rect class="cursor" x="{start_x - 14:.1f}" y="271" width="11" height="24" fill="{ORANGE}"/></g>
+  <text class="prompt" x="{start_x - 34:.1f}" y="290">&gt;</text>
+</g>'''
+
+
+phrase_share = 100 / len(PHRASES)
+type_end = phrase_share * 0.35
+hold_end = phrase_share * 0.85
+erase_end = phrase_share * 0.95
+max_text_width = max(len(p) for p in PHRASES) * CHAR_WIDTH
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="PhongHub — Le Thanh Phong, Full-Stack Software Engineer">
 <title>PhongHub — Le Thanh Phong</title>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="{colors['bg1']}"/>
-    <stop offset="1" stop-color="{colors['bg2']}"/>
-  </linearGradient>
-  <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0" spreadMethod="reflect">
-    <stop offset="0" stop-color="#ff4fb3"/>
-    <stop offset="0.5" stop-color="#ff9a3c"/>
-    <stop offset="1" stop-color="#22d3ee"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 0" dur="6s" repeatCount="indefinite"/>
-  </linearGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" fill="{ORANGE}" fill-opacity="0.10"/>
+  </pattern>
+  <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="{ORANGE}" stop-opacity="0.28"/>
+    <stop offset="1" stop-color="{ORANGE}" stop-opacity="0"/>
+  </radialGradient>
   <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-    <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+    <stop offset="0.5" stop-color="#fff" stop-opacity="0.45"/>
     <stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-    <path d="M32 0H0V32" fill="none" stroke="{colors['grid']}" stroke-opacity="{colors['grid_op']}"/>
-  </pattern>
-  <filter id="glow" x="-10%" y="-30%" width="120%" height="160%">
-    <feGaussianBlur stdDeviation="6" result="blur"/>
-    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
-  <clipPath id="logoClip">
-    <g transform="translate({logo_x:.1f},{logo_y + 430 * LOGO_SCALE:.1f}) scale({LOGO_SCALE / 10},{-LOGO_SCALE / 10})">
-      {"".join(f'<path d="{d}"/>' for d in logo_paths)}
-    </g>
-  </clipPath>
-  <clipPath id="typeClip"><rect class="typer" x="{(WIDTH - TAGLINE_WIDTH) / 2}" y="270" width="{TAGLINE_WIDTH}" height="40"/></clipPath>
+  <clipPath id="boxClip"><rect x="{box_x:.1f}" y="{box_y:.1f}" width="{box_width:.1f}" height="{box_height:.1f}" rx="14"/></clipPath>
 </defs>
 <style>
-  .ink {{ fill: url(#ink); fill-opacity: 0; stroke: {colors['stroke']}; stroke-width: 28;
-          stroke-dasharray: 1 1.05; stroke-dashoffset: 1.02; animation: draw {CYCLE} ease-in-out infinite; }}
-  @keyframes draw {{
-    0%   {{ stroke-dashoffset: 1.02; fill-opacity: 0; stroke-opacity: 0; }}
-    2%   {{ stroke-dashoffset: 0.98; fill-opacity: 0; stroke-opacity: 1; }}
-    30%  {{ stroke-dashoffset: 0; fill-opacity: 0; stroke-opacity: 1; }}
-    40%  {{ stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; }}
-    90%  {{ stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; }}
-    100% {{ stroke-dashoffset: 1.02; fill-opacity: 0; stroke-opacity: 0; }}
-  }}
-  .typer {{ transform-box: fill-box; transform-origin: left; animation: type {CYCLE} steps({TAGLINE_CHARS}, end) infinite; }}
+  .rise {{ opacity: 0; animation: rise .55s cubic-bezier(.2,.9,.3,1.3) forwards; }}
+  @keyframes rise {{ from {{ opacity: 0; transform: translateY(46px); }} to {{ opacity: 1; transform: none; }} }}
+  .box {{ transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+          animation: open .6s cubic-bezier(.2,.9,.3,1.2) 1.1s forwards, pulse 3s ease-in-out 3s infinite; }}
+  @keyframes open {{ to {{ transform: scaleX(1); }} }}
+  @keyframes pulse {{ 0%, 100% {{ filter: drop-shadow(0 0 0 {ORANGE}); }} 50% {{ filter: drop-shadow(0 0 18px {ORANGE}); }} }}
+  .pop {{ opacity: 0; transform-box: fill-box; transform-origin: center bottom; animation: pop .45s cubic-bezier(.2,.9,.3,1.6) forwards; }}
+  @keyframes pop {{ from {{ opacity: 0; transform: scale(.3); }} to {{ opacity: 1; transform: none; }} }}
+  .sweep {{ transform: translateX(-260px); animation: sweep 4s ease-in-out 2.6s infinite; }}
+  @keyframes sweep {{ 0% {{ transform: translateX(-260px); }} 35%, 100% {{ transform: translateX({box_width + 260:.0f}px); }} }}
+  .halo {{ animation: breathe 6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }}
+  @keyframes breathe {{ to {{ transform: scale(1.15); opacity: .7; }} }}
+  .phrase {{ opacity: 0; animation: show {PHRASE_CYCLE_SECONDS}s step-end infinite; }}
+  @keyframes show {{ 0% {{ opacity: 1; }} {phrase_share:.2f}% {{ opacity: 0; }} }}
+  .typer {{ transform-box: fill-box; transform-origin: left; transform: scaleX(0); animation: type {PHRASE_CYCLE_SECONDS}s linear infinite; }}
   @keyframes type {{
-    0%, 38% {{ transform: scaleX(0); }}
-    60%, 90% {{ transform: scaleX(1); }}
-    100% {{ transform: scaleX(0); }}
+    0% {{ transform: scaleX(0); animation-timing-function: steps(32, end); }}
+    {type_end:.2f}% {{ transform: scaleX(1); }}
+    {hold_end:.2f}% {{ transform: scaleX(1); animation-timing-function: steps(32, end); }}
+    {erase_end:.2f}%, 100% {{ transform: scaleX(0); }}
   }}
-  .caret {{ animation: caret {CYCLE} steps({TAGLINE_CHARS}, end) infinite; }}
+  .caret {{ animation: caret {PHRASE_CYCLE_SECONDS}s linear infinite; }}
   @keyframes caret {{
-    0%, 38% {{ transform: translateX(0); }}
-    60%, 90% {{ transform: translateX({TAGLINE_WIDTH}px); }}
-    100% {{ transform: translateX(0); }}
+    0% {{ transform: translateX(0); animation-timing-function: steps(32, end); }}
+    {type_end:.2f}% {{ transform: translateX(var(--w)); }}
+    {hold_end:.2f}% {{ transform: translateX(var(--w)); animation-timing-function: steps(32, end); }}
+    {erase_end:.2f}%, 100% {{ transform: translateX(0); }}
   }}
   .cursor {{ animation: blink 1s step-end infinite; }}
   @keyframes blink {{ 50% {{ opacity: 0; }} }}
-  .sweep {{ animation: sweep {CYCLE} ease-in-out infinite; }}
-  @keyframes sweep {{
-    0%, 42% {{ transform: translateX(-400px); }}
-    58%, 100% {{ transform: translateX({WIDTH + 400}px); }}
-  }}
-  .orb {{ animation: float 9s ease-in-out infinite alternate; }}
-  .orb.b {{ animation-duration: 11s; animation-delay: -4s; }}
-  @keyframes float {{ to {{ transform: translate(40px, -24px); }} }}
-  .tagline {{ font: 600 22px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; fill: {colors['text']}; }}
-  .meta {{ font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {colors['muted']}; letter-spacing: 2px; }}
+  .tagline {{ font: 600 22px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; fill: #ffffff; }}
+  .prompt {{ font: 700 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: {ORANGE}; }}
+  .meta {{ font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8a8a8a; letter-spacing: 2px; }}
   @media (prefers-reduced-motion: reduce) {{
-    .ink, .typer, .caret, .cursor, .sweep, .orb {{ animation: none; }}
-    .caret {{ transform: translateX({TAGLINE_WIDTH}px); }}
-    .ink {{ fill-opacity: 1; stroke-opacity: 0; stroke-dashoffset: 0; }}
+    *, *::before {{ animation: none !important; }}
+    .rise, .pop {{ opacity: 1; transform: none; }}
+    .box {{ transform: none; }}
+    .phrase {{ opacity: 0; }}
+    .phrase:first-of-type, .phrase0 {{ opacity: 1; }}
     .typer {{ transform: none; }}
   }}
 </style>
-<rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
-<rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#grid)"/>
-<circle class="orb" cx="200" cy="110" r="90" fill="#ff4fb3" opacity="0.22" filter="url(#soft)"/>
-<circle class="orb b" cx="1010" cy="240" r="100" fill="#22d3ee" opacity="0.20" filter="url(#soft)"/>
-<g filter="url(#glow)" transform="translate({logo_x:.1f},{logo_y + 430 * LOGO_SCALE:.1f}) scale({LOGO_SCALE / 10},{-LOGO_SCALE / 10})">
-{path_elements}
-</g>
-<g clip-path="url(#logoClip)"><rect class="sweep" x="0" y="0" width="220" height="{HEIGHT}" fill="url(#shine)"/></g>
-<g clip-path="url(#typeClip)">
-  <text class="tagline" x="{WIDTH / 2}" y="298" text-anchor="middle" textLength="{TAGLINE_WIDTH}" lengthAdjust="spacingAndGlyphs">{TAGLINE.replace("·", "&#183;")}</text>
-</g>
-<g class="caret"><rect class="cursor" x="{(WIDTH - TAGLINE_WIDTH) / 2 + 4}" y="279" width="11" height="24" fill="{colors['stroke']}"/></g>
-<text class="meta" x="{WIDTH / 2}" y="338" text-anchor="middle">NHA TRANG, VN  ·  5+ YEARS  ·  PHONGHUB.CLOUD</text>
+<rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="#000"/>
+<rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#dots)"/>
+<ellipse class="halo" cx="{box_x + box_width / 2:.1f}" cy="{box_y + box_height / 2:.1f}" rx="{box_width:.0f}" ry="{box_height:.0f}" fill="url(#halo)"/>
+{letters_markup(phong, phong_x, "rise", 0.1, 0.12, "#ffffff")}
+<rect class="box" x="{box_x:.1f}" y="{box_y:.1f}" width="{box_width:.1f}" height="{box_height:.1f}" rx="14" fill="{ORANGE}"/>
+{letters_markup(hub, hub_x, "pop", 1.6, 0.14, "#000000")}
+<g clip-path="url(#boxClip)"><rect class="sweep" x="{box_x - 200:.1f}" y="{box_y:.1f}" width="200" height="{box_height:.1f}" fill="url(#shine)"/></g>
+{"".join(phrase_markup(i, p) for i, p in enumerate(PHRASES))}
+<text class="meta" x="{WIDTH / 2}" y="336" text-anchor="middle">NHA TRANG, VN  ·  5+ YEARS  ·  PHONGHUB.CLOUD</text>
 </svg>
 '''
-if len(sys.argv) > 4:
-    frozen_at = sys.argv[4]
-    svg = svg.replace("</style>", f"* {{ animation-play-state: paused !important; animation-delay: -{frozen_at}s !important; }}</style>")
+
+for index, phrase in enumerate(PHRASES):
+    svg = svg.replace(
+        f'<g class="caret" style="animation-delay:{LOGO_ENTRY_SECONDS + index * PHRASE_CYCLE_SECONDS / len(PHRASES):.2f}s">',
+        f'<g class="caret" style="animation-delay:{LOGO_ENTRY_SECONDS + index * PHRASE_CYCLE_SECONDS / len(PHRASES):.2f}s;--w:{len(phrase) * CHAR_WIDTH + 14:.1f}px">',
+    )
+svg = svg.replace('<g class="phrase" style', '<g class="phrase phrase0" style', 1)
+
+if frozen_at:
+    svg = svg.replace("</style>", f"* {{ animation-play-state: paused !important; animation-delay: calc(-{frozen_at}s) !important; }}</style>")
 open(output_path, "w").write(svg)
 print(output_path, len(svg), "bytes")
