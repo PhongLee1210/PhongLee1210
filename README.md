@@ -1,62 +1,98 @@
-![PhongLee's GitHub Banner](/assets/PhongHublogo.jpg) </br>
-[![Profile Views](https://img.shields.io/github/watchers/PhongLee1210/PhongLee1210?style=social)](https://www.facebook.com/phong.lethanh.79462/)
-[![YouTube Channel Views](https://img.shields.io/youtube/channel/views/UC5Sk5Zp-nxKVu7Lke_91J_w?style=social)](http://www.youtube.com/channel/UC5Sk5Zp-nxKVu7Lke_91J_w?sub_confirmation=1)
-[![Commits Badge](https://badges.pufler.dev/commits/monthly/PhongLee1210)](https://badges.pufler.dev)
-[![LinkedIn Badge](https://img.shields.io/badge/LinkedIn-Profile-informational?style=flat&logo=linkedin&logoColor=white&color=0D76A8)](https://www.linkedin.com//in/lê-thanh-phong-7013051b7)
+<a href="https://phonghub.cloud">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+    <img src="assets/banner-dark.svg" width="100%" alt="PhongHub — Le Thanh Phong, Full-Stack Software Engineer" />
+  </picture>
+</a>
 
----
+<p align="center">
+  <a href="https://phonghub.cloud"><img src="https://img.shields.io/badge/phonghub.cloud-portfolio-ff4fb3?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0b0f1e" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/lê-thanh-phong-7013051b7"><img src="https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0b0f1e" alt="LinkedIn" /></a>
+  <a href="https://rxresu.me/phonglee1210/5-yrs-full-stack-engineer"><img src="https://img.shields.io/badge/Resume-read-22d3ee?style=for-the-badge&logo=readdotcv&logoColor=white&labelColor=0b0f1e" alt="Resume" /></a>
+  <a href="http://www.youtube.com/channel/UC5Sk5Zp-nxKVu7Lke_91J_w?sub_confirmation=1"><img src="https://img.shields.io/badge/YouTube-subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=0b0f1e" alt="YouTube" /></a>
+  <img src="https://komarev.com/ghpvc/?username=PhongLee1210&label=profile%20views&color=ff4fb3&style=for-the-badge" alt="Profile views" />
+</p>
 
-- 👋 Hi, I’m @PhongLee1210
-- 👀 I’m interested in Technology, Coffee, Fitness, Water???
-- 🌱 I’m currently learning Networking, Security, IoT, Computer Vision,...
-- 💞️ I'm looking for something fun 🤣🤣🤣
-- 📫 Call me or mail me IF you can 😁😁😁
+## 👋 Hi, I'm Phong
 
-My passion is technology, and I love to help people understand what it can do to help them. I consider myself a life long learner and love to share my passion for learning with others.
+Full-stack engineer with **5+ years** building scalable, AI-driven web platforms, microservice architectures, and cloud-native deployments — based in **Nha Trang, Vietnam**.
 
----
+- 🤖 Shipping **AI sales & enrollment agents** at **HiliosAI** that lifted qualified lead capture by **60–90%**
+- ⚛️ Frontend: **Next.js / React** with SSR, SSG and edge caching
+- 🛠️ Backend: **Node.js / NestJS / FastAPI**, GraphQL and REST with contract tests
+- ☁️ Cloud: Docker, GitHub Actions CI/CD, AWS, GCP, Vercel
+- 🌱 Currently exploring **LangChain agents**, Langfuse observability and monorepo tooling
 
-## 🧰 Toolbox
-<!--Toolbox icons -->
-![Pycharm](https://img.shields.io/badge/PyCharm-000000.svg?&style=for-the-badge&logo=PyCharm&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS%20Code-007ACC.svg?&style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![PowerShell](https://img.shields.io/badge/powershell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
-![Window Terminal](https://img.shields.io/badge/windows%20terminal-4D4D4D?style=for-the-badge&logo=windows%20terminal&logoColor=white)
-![GIT](https://img.shields.io/badge/git-%3776AB.svg?style=for-the-badge&logo=git&logoColor=white&color=F05032)
-![WindowsServer](https://img.shields.io/badge/windows%20server-FFB900?style=for-the-badge&logo=windows&logoColor=white)
+## 💼 Experience
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/experience-light.svg" />
+  <img src="assets/experience-dark.svg" width="100%" alt="Experience: Software Engineer at HiliosAI (2023–now), Full-stack Web Developer at LTV (2022–2025), IT Support at FPT Telecom (2021–2022)" />
+</picture>
 
----
+## 🧰 Tech Stack
 
-## 👩‍💻 Languages
-<!--Language badgeds -->
-![Python](https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=blue)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+**Frontend**
 
----
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white)
+![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Vue.js](https://img.shields.io/badge/vuejs-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D)
+![Redux](https://img.shields.io/badge/redux-%23593d88.svg?style=for-the-badge&logo=redux&logoColor=white)
+![Zustand](https://img.shields.io/badge/zustand-%23433E38.svg?style=for-the-badge&logo=react&logoColor=white)
+![Pinia](https://img.shields.io/badge/pinia-%23FFD859.svg?style=for-the-badge&logo=vuedotjs&logoColor=black)
+![Apollo GraphQL](https://img.shields.io/badge/apollographql-%23311C87.svg?style=for-the-badge&logo=apollographql&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 
-## 🚀 Frameworks
-<!--Frameworks badgeds -->
-![OpenCV](https://img.shields.io/badge/OpenCV-27338e?style=for-the-badge&logo=OpenCV&logoColor=white)
-![Node.JS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Qt](https://img.shields.io/badge/Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2CA5E0?style=for-the-badge&logo=docker&logoColor=white)
-![Microsoft](https://img.shields.io/badge/Microsoft-666666?style=for-the-badge&logo=microsoft&logoColor=white)
+**Backend & Data**
 
----
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB)
+![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi)
+![GraphQL](https://img.shields.io/badge/GraphQL-%23E10098.svg?style=for-the-badge&logo=graphql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34)
 
-## 📱 Contact 
-<!--Contact badgeds -->
-[![Facebook Link](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/phong.lethanh.79462/)
-[![Gmail Link](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](https://mail.google.com/mail/u/?authuser=phonglee1210@gmail.com)
-[![Messenger Link](https://img.shields.io/badge/Messenger-00B2FF?style=for-the-badge&logo=messenger&logoColor=white)](https://www.facebook.com/phong.lethanh.79462/)
-[![Viber Link](https://img.shields.io/badge/Viber-685EA9?style=for-the-badge&logo=viber&logoColor=white)](https://www.facebook.com/phong.lethanh.79462/)
+**AI**
 
----
+![LangChain](https://img.shields.io/badge/langchain-%231C3C3C.svg?style=for-the-badge&logo=langchain&logoColor=white)
+![Langfuse](https://img.shields.io/badge/langfuse-%230A0A0A.svg?style=for-the-badge&logo=langfuse&logoColor=white)
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 
-## &#x1f4c8; My GitHub Stats
+**Cloud, DevOps & Tooling**
 
-[![Catalin's GitHub stats](https://github-readme-stats.vercel.app/api?username=PhongLee1210&theme=radical)](https://github.com/anuraghazra/github-readme-stats)
+![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white)
+![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white)
+![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
+![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white)
+![Bun](https://img.shields.io/badge/Bun-%23000000.svg?style=for-the-badge&logo=bun&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![Nx](https://img.shields.io/badge/nx-143055?style=for-the-badge&logo=nx&logoColor=white)
+![Turborepo](https://img.shields.io/badge/Turborepo-%230F0813.svg?style=for-the-badge&logo=Turborepo&logoColor=white)
+![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
+![DBeaver](https://img.shields.io/badge/dbeaver-382923?style=for-the-badge&logo=dbeaver&logoColor=white)
 
+## 📈 GitHub Stats
 
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=PhongLee1210&show_icons=true&hide_border=true&bg_color=0b0f1e&title_color=ff4fb3&icon_color=22d3ee&text_color=e6edf3" alt="GitHub stats" />
+  <img height="170" src="https://streak-stats.demolab.com?user=PhongLee1210&hide_border=true&background=0b0f1e&ring=ff4fb3&fire=ff9a3c&currStreakLabel=22d3ee&sideLabels=e6edf3&dates=8b949e&stroke=2a2f45&currStreakNum=e6edf3&sideNums=e6edf3" alt="GitHub streak" />
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PhongLee1210/PhongLee1210/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PhongLee1210/PhongLee1210/output/snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/PhongLee1210/PhongLee1210/output/snake-dark.svg" width="100%" alt="Contribution snake" />
+</picture>
