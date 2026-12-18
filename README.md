@@ -82,6 +82,9 @@ Full-stack engineer with **5+ years** building scalable, AI-driven web platforms
 
 <p align="center">
   <a href="https://github.com/PhongLee1210/promptizer"><img src="assets/cities/promptizer.gif" width="49%" alt="promptizer as a Vietnamese water town" /></a>
+  <img src="assets/cities/musclesmouse.vn.gif" width="49%" alt="musclesmouse.vn (private) as a Vietnamese water town" />
+</p>
+<p align="center">
   <a href="https://github.com/PhongLee1210/PhongLee1210"><img src="assets/cities/PhongLee1210.gif" width="49%" alt="This profile repo as a Vietnamese water town" /></a>
 </p>
 
