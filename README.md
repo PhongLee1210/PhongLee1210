@@ -76,6 +76,15 @@ Full-stack engineer with **5+ years** building scalable, AI-driven web platforms
 ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
 ![DBeaver](https://img.shields.io/badge/dbeaver-382923?style=for-the-badge&logo=dbeaver&logoColor=white)
 
+## 🏮 Code Cities
+
+<sub>Each repo rendered as a Vietnamese water town with my <a href="https://github.com/PhongLee1210/gitropolis">gitropolis</a> fork: Hội An shophouses, Mekong boats, Hạ Long karsts. Every file is a house; the most-imported one is the pagoda.</sub>
+
+<p align="center">
+  <a href="https://github.com/PhongLee1210/promptizer"><img src="assets/cities/promptizer.gif" width="49%" alt="promptizer as a Vietnamese water town" /></a>
+  <a href="https://github.com/PhongLee1210/PhongLee1210"><img src="assets/cities/PhongLee1210.gif" width="49%" alt="This profile repo as a Vietnamese water town" /></a>
+</p>
+
 ## 📈 GitHub Stats
 
 <p align="center">
